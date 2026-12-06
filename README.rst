@@ -26,6 +26,21 @@ You may also need to specify the plantuml command in your **conf.py**:
 
    plantuml = 'java -jar /path/to/plantuml.jar'
 
+To share local include files across diagrams, set the Java include path in
+``conf.py``. For example, with ``plantuml.jar`` and a ``shared diagrams``
+directory one level above ``conf.py``, diagrams can use ``!include messages.iuml``
+to read ``shared diagrams/messages.iuml``.
+
+.. code-block:: python
+
+   from pathlib import Path
+
+   root = Path(__file__).resolve().parent.parent
+   plantuml = [
+       "java", f"-Dplantuml.include.path={root / 'shared diagrams'}",
+       "-jar", str(root / "plantuml.jar"),
+   ]
+
 Instead, you can install a wrapper script in your PATH:
 
 .. code-block:: console
